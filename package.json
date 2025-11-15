@@ -1,0 +1,17 @@
+{
+  "name": "skeleton-api",
+  "version": "1.0.0",
+  "description": "Skeleton api",
+  "author": "seth@dev.com.mx",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "serverless deploy"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-newrelic-lambda-layers": "^5.1.0",
+    "serverless-offline": "^13.6.0",
+    "serverless-offline-python": "^3.22.3",
+    "serverless-python-requirements": "^6.1.0"
+  }
+}

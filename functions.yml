@@ -1,0 +1,31 @@
+name: skeleton-api
+
+functions:
+
+  hello_world_get:
+    name: ${self:service}-hello-world-get-${self:custom.stage}
+    handler: handler_hello_world_get.handler
+    events:
+      - httpApi:
+          path: /{id}
+          method: get
+          authorizer: 
+            name: jwtAuthorizer
+
+  hello_world_post:
+    name: ${self:service}-hello-world-post-${self:custom.stage}
+    handler: handler_hello_world_post.handler
+    events:
+      - httpApi:
+          path: /
+          method: post
+          authorizer: 
+            name: jwtAuthorizer
+
+  hello_world_sns:
+    name: ${self:service}-hello-world-sns-${self:custom.stage}
+    handler: handler_hello_world_sns.handler
+    #events:
+      #- sns:
+      #    arn: !Ref HelloWorldTopic
+      #    topicName: ${self:custom.stage}-HelloWorldTopicName

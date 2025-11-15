@@ -1,0 +1,91 @@
+service: ${self:custom.base}-${file(./functions.yml):name}
+frameworkVersion: '3'
+#plugins:
+  #- serverless-offline
+  #- serverless-python-requirements
+
+custom:
+  org: ${opt:org, "fxt"}
+  app: ${opt:app, "api"}
+  stage: ${opt:stage, "dev"}
+  region: ${opt:region, "us-east-1"}
+  bucket: ${opt:bucket, ""}
+  base: ${self:custom.org}-${self:custom.app}
+  accountId: ${AWS::AccountId}
+  deploymentBucket:
+    name: ${self:custom.base}-artifacts-${self:custom.stage}${self:custom.bucket}
+
+  cognito:
+    USER_POOL_ID: ${cf:fxt-api-cognito.FXTCognitoUserPool}
+    PRIVATE_CLIENT_ID: ${cf:fxt-api-cognito.FXTCognitoPrivateClient}
+    ADMIN_CLIENT_ID: ${cf:fxt-api-cognito.FXTCognitoAdminClient}
+    ADMIN_USER_POOL_ID: ${cf:fxt-api-cognito.FXTCognitoAdminUserPool}
+    ADMIN_FRONTEND_CLIENT_ID: ${cf:fxt-api-cognito.FXTCognitoAdminFrontendClient}
+
+package:
+  individually: true
+  patterns:
+    - '!.pytest_cache/**'
+    - '!.coverage'
+    - '!node_modules/**'
+
+provider:
+  name: aws
+  runtime: python3.11
+  stage: ${self:custom.stage}
+  deploymentBucket:
+    name: ${self:custom.deploymentBucket.name}
+  tracing:
+    apiGateway: true
+    lambda: true
+  apiName: ${self:service}-${self:custom.stage}
+  environment:
+    STAGE: ${self:custom.stage}
+    DATABASE: ${self:custom.app}
+    MONGODB_URI: ${self:custom.base}-mongodb-uri
+    USER_POOL_ID: ${self:custom.cognito.USER_POOL_ID}
+    ADMIN_CLIENT_ID: ${self:custom.cognito.ADMIN_CLIENT_ID}
+    PRIVATE_CLIENT_ID: ${self:custom.cognito.PRIVATE_CLIENT_ID}
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - ssm:GetParameter
+          Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${self:custom.base}-mongodb-uri
+        - Effect: Allow
+          Action:
+            - ssm:GetParameter
+          Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${self:custom.base}-settings
+        - Effect: Allow
+          Action:
+            - cognito-idp:AdminGetUser
+            - cognito-idp:AdminCreateUser
+            - cognito-idp:AdminInitiateAuth
+            - cognito-idp:AdminRespondToAuthChallenge
+            - cognito-idp:InitiateAuth
+          Resource: !Sub arn:aws:cognito-idp:us-east-1:${AWS::AccountId}:userpool/${self:custom.cognito.USER_POOL_ID}
+        - Effect: Allow
+          Action:
+            - sns:Publish
+          Resource: '*'
+
+  httpApi:
+    name: ${self:service}-${self:custom.stage}
+    payload: '2.0'
+    cors: true
+    authorizers:
+      jwtAuthorizer:
+        identitySource: $request.header.Authorization
+        issuerUrl: https://cognito-idp.us-east-1.amazonaws.com/${self:custom.cognito.USER_POOL_ID}
+        audience:
+          - ${self:custom.cognito.PRIVATE_CLIENT_ID}
+          - ${self:custom.cognito.ADMIN_CLIENT_ID}
+      jwtAdminAuthorizer:
+        identitySource: $request.header.Authorization
+        issuerUrl: https://cognito-idp.us-east-1.amazonaws.com/${self:custom.cognito.ADMIN_USER_POOL_ID}
+        audience:
+          - ${self:custom.cognito.ADMIN_FRONTEND_CLIENT_ID}
+
+functions: ${file(./functions.yml):functions}

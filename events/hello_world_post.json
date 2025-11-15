@@ -1,0 +1,17 @@
+{
+    "method": "POST",
+    "requestContext": {
+        "authorizer": {
+            "jwt": {
+                "claims": {
+                    "username": "ld_cd2ed814-6830-434d-a13e-8e5bab1a4759"
+                }
+            }
+        }
+    },
+    "statusCode": 200,
+    "body": "{\"name\": \"Botxi\"}",
+    "headers": {
+        "Content-Type": "application/json"
+    }
+}

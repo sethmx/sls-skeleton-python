@@ -1,0 +1,22 @@
+{
+    "Records": [
+        {
+            "EventSource": "aws:sns",
+            "EventVersion": "1.0",
+            "EventSubscriptionArn": "arn:aws:sns:us-east-1: 469211201567:prod-CreateOrderTopic: 01500f20-79ec-4912-a241-6cbf83784311",
+            "Sns": {
+                "Type": "Notification",
+                "MessageId": "f2830a6b-9c8f-545a-aee6-547cefa4f3f3",
+                "TopicArn": "arn:aws:sns:us-east-1: 469211201567:prod-CreateOrderTopic",
+                "Subject": "None",
+                "Message": "{\"object\": \"query\",\"type\": \"create-customer\",\"created\": 1704816875762,\"id\": \"ac_41359060-bb28-4322-9999-a0e24cbee3e7\",\"payload\": {\"object\": \"hello\",\"name\": \"Botxi\"}}",
+                "Timestamp": "2024-01-09T16: 14: 35.807Z",
+                "SignatureVersion": "1",
+                "Signature": "eRvJwhr8wV07Gtll9dHB96jKc6xOFmEtp0QNUcx87Qry1SCsEKnFssgwi8K7orlLSZzKBsEhXUkY2WW421uYchG6tmHljtaDctMPQup1T99rW1appZwDRjxidUPx70WFGK+hlIZMLqYb4iuAneEzWYhqJAx1QqUP8NVRfSYsEQyl34SyLifPWgrMnw3962Pxlj+KB7GXu1MPX/n7fJhAhw46bV56wXvd7i28jaelPi47s0et0rcr3N8W/Hf9dNEayLEoh9w0ET5HOl1YsxaavrwCLRYhYECntFV+gbPvQoVuhxlhbFESSMgVJmOjjD34AbkowAsMHDwx3IplCexMNw==",
+                "SigningCertUrl": "https: //sns.us-east-1.amazonaws.com/SimpleNotificationService-01d088a6f77103d0fe307c0069e40ed6.pem",
+                "UnsubscribeUrl": "https://sns.us-east-1.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:469211201567:prod-CreateOrderTopic:01500f20-79ec-4912-a241-6cbf83784311",
+                "MessageAttributes": {}
+            }
+        }
+    ]
+}
